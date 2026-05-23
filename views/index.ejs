@@ -25,7 +25,7 @@
     <div class="avatar-section">
       <div class="avatar-card">
         <div class="avatar-inner">
-          <span class="avatar-text">NEXA INFO</span>
+          <span class="avatar-text"><%= site.name %></span>
         </div>
         <div class="avatar-glow"></div>
       </div>
@@ -38,7 +38,7 @@
     <!-- Banner -->
     <div class="banner-card">
       <div class="banner-inner">
-        <span class="banner-text">NEXA INFO</span>
+        <span class="banner-text"><%= site.name %></span>
         <div class="banner-scan-line"></div>
       </div>
       <p class="banner-tagline"><%= site.tagline %></p>
@@ -47,7 +47,11 @@
     <!-- Links -->
     <div class="links-container">
       <% links.forEach(function(link) { %>
-      <a href="<%= link.url %>" class="link-card" target="_blank" rel="noopener noreferrer">
+      <a href="<%= link.url %>" class="link-card <%= link.category ? 'has-category' : '' %>" target="_blank" rel="noopener noreferrer">
+        <% if (link.category) { %>
+          <span class="link-category"><%= link.category %></span>
+        <% } %>
+
         <% if (link.badge) { %>
           <span class="link-badge badge-<%= link.badgeColor %>"><%= link.badge %></span>
         <% } %>
@@ -64,6 +68,18 @@
           <% } else if (link.icon === 'dollar') { %>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24">
               <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+            </svg>
+          <% } else if (link.icon === 'telegram') { %>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24">
+              <path d="M21.94 4.16c.32-1.32-.95-1.92-1.86-1.55L2.84 9.26c-1.18.47-1.17 1.13-.2 1.43l4.42 1.38 10.25-6.46c.48-.29.93-.13.56.2l-8.3 7.49-.32 4.55c.47 0 .68-.22.94-.48l2.26-2.2 4.7 3.47c.87.48 1.49.23 1.7-.8l3.09-13.68z"/>
+            </svg>
+          <% } else if (link.icon === 'robot') { %>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24">
+              <path d="M12 2a1 1 0 011 1v1h3a4 4 0 014 4v7a4 4 0 01-4 4H8a4 4 0 01-4-4V8a4 4 0 014-4h3V3a1 1 0 011-1zM8 6a2 2 0 00-2 2v7a2 2 0 002 2h8a2 2 0 002-2V8a2 2 0 00-2-2H8zm1.5 4.25a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm5 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM9 15h6v1.5H9V15zM2 10h2v4H2v-4zm18 0h2v4h-2v-4z"/>
+            </svg>
+          <% } else if (link.icon === 'store') { %>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24">
+              <path d="M4 4h16l1 5v2a3 3 0 01-5 2.24A3 3 0 0112 13a3 3 0 01-4 .24A3 3 0 013 11V9l1-5zm2 11.65A4.96 4.96 0 008 15a4.96 4.96 0 004 .01A4.96 4.96 0 0016 15a4.96 4.96 0 002 .65V20h1a1 1 0 110 2H5a1 1 0 110-2h1v-4.35zM8 20h8v-3.12a6.95 6.95 0 01-4-.42 6.95 6.95 0 01-4 .42V20z"/>
             </svg>
           <% } %>
         </div>
